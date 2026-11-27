@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Sign in · GeoTax Del Gallego{% endblock %}
+{% block auth_content %}
+<div class="login-page">
+  <div class="login-visual">
+    <div class="login-brand"><span class="brand-mark">G</span><span><strong>GeoTax</strong><small>DEL GALLEGO</small></span></div>
+    <div class="login-visual-copy"><span class="eyebrow light">PROPERTY INFORMATION · GIS · ASSESSMENT SUPPORT</span><h1>Know the land.<br><em>Serve the community.</em></h1><p>A unified workspace for property records, map-based viewing, and assessment information support.</p></div>
+    <div class="visual-footer">MUNICIPAL ASSESSOR'S OFFICE · DEL GALLEGO</div>
+  </div>
+  <div class="login-panel"><div class="login-card"><span class="eyebrow">WELCOME BACK</span><h2>Sign in to GeoTax</h2><p class="muted">Use your assigned account to continue.</p>
+    {% if form.errors %}<div class="message error">Your username or password was not recognized. Please try again.</div>{% endif %}
+    <form method="post" class="stack-form">{% csrf_token %}
+      <label for="id_username">Username</label>{{ form.username }}
+      <label for="id_password">Password</label>{{ form.password }}
+      <button class="button button-primary full-width" type="submit">Sign in <span>→</span></button>
+    </form>
+    <div class="login-footnote">For classroom demonstration only. Ask the system administrator for an account.</div>
+  </div></div>
+</div>
+{% endblock %}

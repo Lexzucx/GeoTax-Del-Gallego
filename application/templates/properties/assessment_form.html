@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Add assessment · GeoTax{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'property_list' %}">Property records</a><span>/</span><a href="{% url 'property_detail' property.pk %}">{{ property.parcel_id }}</a><span>/</span><span>Assessment</span></div>
+<div class="page-heading"><div><span class="eyebrow">ASSESSMENT SUPPORT</span><h1>Add assessment entry</h1><p class="muted">Property: {{ property.parcel_id }} · {{ property.owner.full_name }}</p></div></div>
+<form method="post" class="panel form-panel">{% csrf_token %}<div class="form-grid">{% for field in form %}<div class="form-field {% if field.name == 'remarks' %}span-2{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<i>*</i>{% endif %}</label>{{ field }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}</div><div class="form-actions"><a class="button button-quiet" href="{% url 'property_detail' property.pk %}">Cancel</a><button class="button button-primary" type="submit">Save assessment →</button></div></form>
+{% endblock %}

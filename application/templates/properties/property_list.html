@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Property records · GeoTax{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">PROPERTY REGISTER</span><h1>Property records</h1><p class="muted">Search, filter, and review property information available to your account.</p></div><div class="heading-actions">{% if user.is_assessor %}<a class="button button-primary" href="{% url 'property_create' %}">＋ Add property</a>{% endif %}<a class="button button-secondary" href="{% url 'property_map' %}">◎ Map view</a></div></div>
+<section class="panel">
+  <form method="get" class="filter-bar"><div class="search-field"><span>⌕</span><input type="search" name="q" value="{{ query }}" placeholder="Search parcel ID, owner, address..."></div><select name="status" class="select-control"><option value="">All statuses</option>{% for value,label in statuses %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><select name="barangay" class="select-control"><option value="">All barangays</option>{% for value in barangays %}<option value="{{ value }}" {% if selected_barangay == value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select><button class="button button-primary" type="submit">Apply filters</button><a class="button button-quiet" href="{% url 'property_list' %}">Reset</a></form>
+  <div class="table-summary"><strong>{{ properties|length }} record{{ properties|length|pluralize }}</strong><span>Information shown is limited by your assigned role.</span></div>
+  <div class="table-wrap"><table><thead><tr><th>PARCEL / PROPERTY ID</th><th>OWNER</th><th>LOCATION</th><th>TYPE</th><th>ASSESSED VALUE</th><th>STATUS</th><th></th></tr></thead><tbody>
+  {% for prop in properties %}<tr><td><a class="table-primary" href="{% url 'property_detail' prop.pk %}">{{ prop.parcel_id }}</a><small class="table-sub">Updated {{ prop.updated_at|date:'M d, Y' }}</small></td><td>{{ prop.owner.full_name }}</td><td>{{ prop.barangay }}{% if prop.street_address %}<small class="table-sub">{{ prop.street_address }}</small>{% endif %}</td><td>{{ prop.get_property_type_display }}</td><td>{% if prop.assessed_value %}₱{{ prop.assessed_value|floatformat:2 }}{% else %}<span class="muted">Not recorded</span>{% endif %}</td><td><span class="status status-{{ prop.status }}">{{ prop.get_status_display }}</span></td><td><a class="row-arrow" href="{% url 'property_detail' prop.pk %}" aria-label="Open property">↗</a></td></tr>
+  {% empty %}<tr><td colspan="7"><div class="empty-table"><strong>No matching property records</strong><span>Try changing the search term or filters.</span></div></td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}
